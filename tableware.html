@@ -42,19 +42,31 @@
 <div class="products" id="productsGrid"><div class="empty"><div class="empty-icon">🍴</div><h3>المنتجات هتظهر هنا</h3><p>القسم جاهز لاستقبال المنتجات بالصور والأسماء والمقاسات والأسعار.</p></div></div>
 </section></main>
 <footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer>
-<script src="products-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* تحميل المنتجات من ملف الكتالوج الموحد */
-const products=(window.ME_PRODUCTS||[]).filter(p=>p.category==='tableware').map(p=>({...p,price:p.price!==null?p.price+' جنيه':null}));
-const grid=document.getElementById('productsGrid');
-const search=document.getElementById('productSearch');
+const ME_SUPABASE_URL = "https://itimpvlfjgjuyfddrjtb.supabase.co";
+const ME_SUPABASE_KEY = "sb_publishable_RcAySvwPxzo3y008oZU54w_kN7Fc7E8";
+const meDb = window.supabase.createClient(ME_SUPABASE_URL, ME_SUPABASE_KEY);
+const grid = document.getElementById("productsGrid");
+const search = document.getElementById("productSearch");
+let products = [];
+function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderProducts(){
  const q=search.value.trim().toLowerCase();
- const shown=products.filter(p=>(p.name+' '+(p.description||'')).toLowerCase().includes(q));
- if(!shown.length){grid.innerHTML='<div class="empty"><div class="empty-icon">🍴</div><h3>'+(products.length?'مفيش نتائج للبحث':'المنتجات هتظهر هنا')+'</h3><p>'+(products.length?'جرّب كلمة بحث تانية.':'القسم جاهز لاستقبال المنتجات بالصور والأسماء والمقاسات والأسعار.')+'</p></div>';return;}
- grid.innerHTML=shown.map(p=>'<article class="product"><div class="product-image">'+(p.image?'<img src="'+p.image+'" alt="'+p.name+'">':'🍴')+'</div><div class="product-info"><h3>'+p.name+'</h3><p>'+(p.description||'')+'</p><div class="price">'+(p.price||'السعر عند الطلب')+'</div></div></article>').join('');
+ const shown=products.filter(p=>(p.name+" "+(p.description||"")).toLowerCase().includes(q));
+ if(!shown.length){
+  grid.innerHTML='<div class="empty"><div class="empty-icon">🍴</div><h3>'+(products.length?'مفيش نتائج للبحث':'لسه مفيش منتجات في القسم')+'</h3><p>'+(products.length?'جرّب كلمة بحث تانية.':'المنتجات اللي هتضيفها من صفحة الإدارة هتظهر هنا تلقائيًا.')+'</p></div>';
+  return;
+ }
+ grid.innerHTML=shown.map(p=>'<article class="product"><div class="product-image">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="'+safeText(p.name)+'">':'🍴')+'</div><div class="product-info"><h3>'+safeText(p.name)+'</h3><p>'+safeText(p.description||'')+'</p><div class="price">'+(p.price===null||p.price===""?'السعر عند الطلب':Number(p.price).toLocaleString("ar-EG")+' جنيه')+'</div></div></article>').join('');
 }
-search.addEventListener('input',renderProducts);
-renderProducts();
+async function loadProducts(){
+ grid.innerHTML='<div class="empty"><div class="empty-icon">🍴</div><h3>جاري تحميل المنتجات...</h3><p>لحظات من فضلك.</p></div>';
+ const {data,error}=await meDb.from("products").select("id,name,description,price,image_url,category").eq("category","tableware").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){grid.innerHTML='<div class="empty"><h3>تعذر تحميل المنتجات</h3><p>حاول تحديث الصفحة بعد قليل.</p></div>';console.error(error);return;}
+ products=data||[];renderProducts();
+}
+search.addEventListener("input",renderProducts);
+loadProducts();
 </script>
 </body></html>
