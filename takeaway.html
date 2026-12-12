@@ -42,9 +42,10 @@
 <div class="products" id="productsGrid"><div class="empty"><div class="empty-icon">🍱</div><h3>المنتجات هتظهر هنا</h3><p>القسم جاهز لاستقبال المنتجات بالصور والأسماء والمقاسات والأسعار.</p></div></div>
 </section></main>
 <footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer>
+<script src="products-data.js"></script>
 <script>
-/* أضف المنتجات الفعلية هنا لاحقًا: name, description, price, image */
-const products=[];
+/* تحميل المنتجات من ملف الكتالوج الموحد */
+const products=(window.ME_PRODUCTS||[]).filter(p=>p.category==='takeaway').map(p=>({...p,price:p.price!==null?p.price+' جنيه':null}));
 const grid=document.getElementById('productsGrid');
 const search=document.getElementById('productSearch');
 function renderProducts(){
