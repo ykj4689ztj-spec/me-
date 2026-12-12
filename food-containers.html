@@ -31,6 +31,8 @@
 .qty-control button{width:34px;height:34px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
 .qty-control button:active{transform:scale(.94)}
 .qty-control input{width:48px;height:34px;border:1px solid var(--line);border-radius:9px;text-align:center;font:700 15px Tahoma,Arial,sans-serif;color:var(--ink);background:#fff}
+.add-cart{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;background:var(--orange);color:#fff;padding:11px;font:700 14px Tahoma,Arial,sans-serif;cursor:pointer}
+.cart-link{background:var(--navy);color:#fff;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:bold}
 .empty{grid-column:1/-1;text-align:center;padding:38px 15px;border:1px dashed #d8e1e8;border-radius:15px;background:#fbfcfd}
 .empty-icon{font-size:42px;margin-bottom:10px}.empty h3{margin:0 0 8px;color:var(--navy)}.empty p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
 .footer{margin-top:48px;background:var(--navy);color:#dce6ed;text-align:center;padding:25px 15px;font-size:13px}
@@ -39,7 +41,7 @@
 </style></head>
 <body>
 <div class="top">كل مستلزمات مطعمك وكافيهك في مكان واحد</div>
-<header class="header"><nav class="nav"><a class="brand" href="index.html">ME <b>STORE</b></a><a class="back" href="index.html">← العودة للرئيسية</a></nav></header>
+<header class="header"><nav class="nav"><a class="brand" href="index.html">ME <b>STORE</b></a><div style="display:flex;gap:8px;align-items:center"><a class="cart-link" href="cart.html">🛒 السلة <span class="cart-count">0</span></a><a class="back" href="index.html">← العودة للرئيسية</a></div></nav></header>
 <main class="main">
 <section class="hero"><div class="icon">🥡</div><div><h1>علب الطعام والدليفري</h1><p>علب وأطباق بلاستيك لتجهيز الوجبات وطلبات الدليفري.</p></div></section>
 <section class="products-section"><div class="section-head"><div><h2>منتجات القسم</h2><p>تصفح المنتجات المتاحة في هذا القسم</p></div><input class="search" id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></div>
@@ -55,6 +57,17 @@ const grid = document.getElementById("productsGrid");
 const search = document.getElementById("productSearch");
 let products = [];
 function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const CART_KEY="meStoreCart";
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||"[]")}catch(e){return []}}
+function saveCart(items){localStorage.setItem(CART_KEY,JSON.stringify(items));updateCartCount()}
+function updateCartCount(){const count=getCart().reduce((n,item)=>n+(Number(item.quantity)||0),0);document.querySelectorAll(".cart-count").forEach(el=>el.textContent=count)}
+function addToCart(button,id){
+ const product=products.find(p=>String(p.id)===String(id));if(!product)return;
+ const qty=Math.max(1,parseInt(button.parentElement.querySelector(".qty-control input").value,10)||1);
+ const cart=getCart();const found=cart.find(item=>String(item.id)===String(product.id));
+ if(found)found.quantity+=qty;else cart.push({id:product.id,name:product.name,price:product.price,image_url:product.image_url,quantity:qty});
+ saveCart(cart);const old=button.textContent;button.textContent="تمت الإضافة ✓";setTimeout(()=>button.textContent=old,1200);
+}
 function changeQty(button,delta){
  const input=button.parentElement.querySelector('input');
  const current=Math.max(1,parseInt(input.value,10)||1);
@@ -67,7 +80,7 @@ function renderProducts(){
   grid.innerHTML='<div class="empty"><div class="empty-icon">🥡</div><h3>'+(products.length?'مفيش نتائج للبحث':'لسه مفيش منتجات في القسم')+'</h3><p>'+(products.length?'جرّب كلمة بحث تانية.':'المنتجات اللي هتضيفها من صفحة الإدارة هتظهر هنا تلقائيًا.')+'</p></div>';
   return;
  }
- grid.innerHTML=shown.map(p=>'<article class="product"><div class="product-image">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="'+safeText(p.name)+'">':'🥡')+'</div><div class="product-info"><h3>'+safeText(p.name)+'</h3><p>'+safeText(p.description||'')+'</p><div class="price">'+(p.price===null||p.price===""?'السعر عند الطلب':Number(p.price).toLocaleString("ar-EG")+' جنيه')+'</div><div class="qty-control" aria-label="تحديد الكمية"><button type="button" aria-label="زيادة الكمية" onclick="changeQty(this,1)">+</button><input type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية"><button type="button" aria-label="تقليل الكمية" onclick="changeQty(this,-1)">−</button></div></div></article>').join('');
+ grid.innerHTML=shown.map(p=>'<article class="product"><div class="product-image">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="'+safeText(p.name)+'">':'🥡')+'</div><div class="product-info"><h3>'+safeText(p.name)+'</h3><p>'+safeText(p.description||'')+'</p><div class="price">'+(p.price===null||p.price===""?'السعر عند الطلب':Number(p.price).toLocaleString("ar-EG")+' جنيه')+'</div><div class="qty-control" aria-label="تحديد الكمية"><button type="button" aria-label="زيادة الكمية" onclick="changeQty(this,1)">+</button><input type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية"><button type="button" aria-label="تقليل الكمية" onclick="changeQty(this,-1)">−</button></div><button class="add-cart" type="button" onclick="addToCart(this,\''+safeText(p.id)+'\')">أضف إلى السلة</button></div></article>').join('');
 }
 async function loadProducts(){
  grid.innerHTML='<div class="empty"><div class="empty-icon">🥡</div><h3>جاري تحميل المنتجات...</h3><p>لحظات من فضلك.</p></div>';
@@ -77,5 +90,6 @@ async function loadProducts(){
 }
 search.addEventListener("input",renderProducts);
 loadProducts();
+updateCartCount();
 </script>
 </body></html>
