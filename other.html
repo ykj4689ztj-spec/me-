@@ -1,8 +1,59 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#10283f"><title>منتجات متنوعة | ME STORE</title><style>:root{--navy:#10283f;--orange:#f28b35;--paper:#f5f7fa;--ink:#172b3a;--muted:#71808d;--line:#e7edf2}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}.top{background:var(--navy);color:#fff;padding:11px 5%;font-size:13px;text-align:center}.header{background:#fff;box-shadow:0 4px 18px #10283f0d}.nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:900;color:var(--navy)}.brand b{color:var(--orange)}.back{background:var(--navy);color:#fff;padding:11px 16px;border-radius:11px;font-size:14px}.main{max-width:1100px;margin:35px auto;padding:0 22px}.hero{background:linear-gradient(115deg,#10283f,#1e4a68);color:#fff;border-radius:24px;padding:45px 30px;display:flex;align-items:center;gap:24px}.icon{width:100px;height:100px;flex:0 0 100px;border-radius:25px;background:#ffffff18;display:grid;place-items:center;font-size:55px}.hero h1{margin:0 0 12px;font-size:clamp(25px,5vw,38px)}.hero p{margin:0;color:#d4e0e8;line-height:1.9}.section{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px}.section h2{margin:0 0 9px;color:var(--navy)}.section p{margin:0;color:var(--muted);line-height:1.9}.soon{display:inline-block;margin-top:18px;background:#fff1e5;color:#b65d1b;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:bold}.footer{margin-top:55px;background:var(--navy);color:#dce6ed;text-align:center;padding:25px 15px;font-size:13px}@media(max-width:600px){.hero{padding:28px 20px;gap:15px}.icon{width:70px;height:70px;flex-basis:70px;font-size:40px}.nav{padding:14px 18px}.brand{font-size:22px}}</style></head>
-<body><div class="top">كل مستلزمات مطعمك وكافيهك في مكان واحد</div>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10283f"><title>منتجات متنوعة | ME STORE</title>
+<style>
+:root{--navy:#10283f;--navy2:#1e4a68;--orange:#f28b35;--paper:#f5f7fa;--ink:#172b3a;--muted:#71808d;--line:#e7edf2}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}
+.top{background:var(--navy);color:#fff;padding:11px 5%;font-size:13px;text-align:center}
+.header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #10283f0d}
+.nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;color:var(--navy)}.brand b{color:var(--orange)}
+.back{background:var(--navy);color:#fff;padding:11px 16px;border-radius:11px;font-size:14px}
+.main{max-width:1100px;margin:32px auto;padding:0 22px}
+.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;border-radius:24px;padding:38px 30px;display:flex;align-items:center;gap:24px}
+.icon{width:94px;height:94px;flex:0 0 94px;border-radius:24px;background:#ffffff18;display:grid;place-items:center;font-size:52px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,5vw,38px)}.hero p{margin:0;color:#d4e0e8;line-height:1.9}
+.products-section{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.section-head h2{margin:0 0 7px;color:var(--navy);font-size:22px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.search{width:min(100%,300px);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;outline:none;background:#fbfcfd}
+.search:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f28b351c}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10283f12}
+.product-image{height:190px;background:#f1f5f8;display:grid;place-items:center;overflow:hidden;font-size:58px;color:#9aabb8}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:15px}.product h3{margin:0 0 8px;color:var(--navy);font-size:17px}.product p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.price{margin-top:13px;color:var(--orange);font-weight:900;font-size:17px}
+.empty{grid-column:1/-1;text-align:center;padding:38px 15px;border:1px dashed #d8e1e8;border-radius:15px;background:#fbfcfd}
+.empty-icon{font-size:42px;margin-bottom:10px}.empty h3{margin:0 0 8px;color:var(--navy)}.empty p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
+.footer{margin-top:48px;background:var(--navy);color:#dce6ed;text-align:center;padding:25px 15px;font-size:13px}
+@media(max-width:760px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:27px 20px;gap:15px}.icon{width:70px;height:70px;flex-basis:70px;font-size:40px}.main{margin:22px auto;padding:0 14px}.products-section{padding:17px}}
+@media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:10px}.product-image{height:135px}.product-info{padding:11px}.product h3{font-size:14px}.product p{font-size:12px}.price{font-size:15px}.nav{padding:13px 14px}.brand{font-size:22px}.back{font-size:12px;padding:10px 11px}}
+</style></head>
+<body>
+<div class="top">كل مستلزمات مطعمك وكافيهك في مكان واحد</div>
 <header class="header"><nav class="nav"><a class="brand" href="index.html">ME <b>STORE</b></a><a class="back" href="index.html">← العودة للرئيسية</a></nav></header>
-<main class="main"><section class="hero"><div class="icon">✨</div><div><h1>منتجات متنوعة</h1><p>مستلزمات إضافية للمطاعم والكافيهات.</p></div></section>
-<section class="section"><h2>منتجات القسم</h2><p>هنضيف منتجات القسم ومقاساتها وأسعارها هنا قريبًا. تابعنا علشان تشوف كل المنتجات المتاحة.</p><span class="soon">المنتجات قريبًا</span></section></main>
-<footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer></body></html>
+<main class="main">
+<section class="hero"><div class="icon">✨</div><div><h1>منتجات متنوعة</h1><p>مستلزمات إضافية للمطاعم والكافيهات.</p></div></section>
+<section class="products-section"><div class="section-head"><div><h2>منتجات القسم</h2><p>تصفح المنتجات المتاحة في هذا القسم</p></div><input class="search" id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></div>
+<div class="products" id="productsGrid"><div class="empty"><div class="empty-icon">✨</div><h3>المنتجات هتظهر هنا</h3><p>القسم جاهز لاستقبال المنتجات بالصور والأسماء والمقاسات والأسعار.</p></div></div>
+</section></main>
+<footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer>
+<script>
+/* أضف المنتجات الفعلية هنا لاحقًا: name, description, price, image */
+const products=[];
+const grid=document.getElementById('productsGrid');
+const search=document.getElementById('productSearch');
+function renderProducts(){
+ const q=search.value.trim().toLowerCase();
+ const shown=products.filter(p=>(p.name+' '+(p.description||'')).toLowerCase().includes(q));
+ if(!shown.length){grid.innerHTML='<div class="empty"><div class="empty-icon">✨</div><h3>'+(products.length?'مفيش نتائج للبحث':'المنتجات هتظهر هنا')+'</h3><p>'+(products.length?'جرّب كلمة بحث تانية.':'القسم جاهز لاستقبال المنتجات بالصور والأسماء والمقاسات والأسعار.')+'</p></div>';return;}
+ grid.innerHTML=shown.map(p=>'<article class="product"><div class="product-image">'+(p.image?'<img src="'+p.image+'" alt="'+p.name+'">':'✨')+'</div><div class="product-info"><h3>'+p.name+'</h3><p>'+(p.description||'')+'</p><div class="price">'+(p.price||'السعر عند الطلب')+'</div></div></article>').join('');
+}
+search.addEventListener('input',renderProducts);
+renderProducts();
+</script>
+</body></html>
