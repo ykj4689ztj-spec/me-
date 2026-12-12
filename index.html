@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10283f">
+<title>ME Store | مستلزمات المطاعم والكافيهات</title>
+<style>
+:root{--navy:#10283f;--navy2:#183b58;--orange:#f28b35;--paper:#f5f7fa;--ink:#172b3a;--muted:#71808d;--line:#e7edf2}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}a{text-decoration:none;color:inherit}.top{background:var(--navy);color:#fff;padding:11px 5%;font-size:13px;text-align:center}.header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #10283f0d}.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:25px;font-weight:900;color:var(--navy);letter-spacing:.4px}.brand b{color:var(--orange)}.links{display:flex;gap:24px;color:#536473;font-size:14px}.cart{border:0;border-radius:12px;background:var(--navy);color:#fff;padding:12px 17px;font-weight:bold}.hero{max-width:1180px;margin:28px auto 0;padding:0 22px}.hero-box{border-radius:25px;overflow:hidden;background:linear-gradient(115deg,#10283f,#1e4a68);color:#fff;min-height:330px;padding:55px 6%;display:flex;align-items:center;position:relative}.hero-box:after{content:"";position:absolute;width:310px;height:310px;border:45px solid #ffffff0d;border-radius:50%;left:8%;top:-100px}.hero-copy{max-width:580px;position:relative;z-index:1}.eyebrow{color:#ffc18a;font-size:14px;font-weight:bold}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.35;margin:13px 0}.hero p{color:#d4e0e8;line-height:1.9;margin:0 0 23px}.cta{display:inline-block;background:var(--orange);color:#fff;padding:13px 23px;border-radius:12px;font-weight:bold}.section{max-width:1180px;margin:54px auto 0;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section h2{margin:0;color:var(--navy);font-size:25px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:14px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.cat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;min-height:140px;transition:.2s}.cat:hover{transform:translateY(-4px);box-shadow:0 12px 28px #10283f12}.cat-icon{width:48px;height:48px;border-radius:14px;background:#fff2e7;display:grid;place-items:center;font-size:25px;margin-bottom:14px}.cat strong{display:block;color:var(--navy);font-size:16px}.cat small{display:block;color:var(--muted);margin-top:7px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px}.product .visual{height:125px;border-radius:13px;background:linear-gradient(135deg,#edf3f7,#f8fafc);display:grid;place-items:center;font-size:47px;margin-bottom:15px}.product h3{margin:0 0 8px;font-size:16px}.product p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.tag{display:inline-block;margin-top:13px;color:#b65d1b;background:#fff1e5;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold}.banner{margin-top:50px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner h2{font-size:21px;margin:0 0 7px}.banner p{margin:0;color:var(--muted);font-size:14px}.footer{margin-top:55px;background:var(--navy);color:#dce6ed;text-align:center;padding:28px 15px;font-size:13px}.footer strong{color:#fff}.mobile-cart{display:none}
+@media(max-width:760px){.links{display:none}.nav{padding:14px 18px}.hero{margin-top:16px}.hero-box{min-height:300px;padding:36px 25px}.hero-box:after{left:-100px}.categories{grid-template-columns:repeat(2,1fr);gap:11px}.cat{padding:16px;min-height:130px}.products{grid-template-columns:1fr}.section{margin-top:40px}.banner{align-items:flex-start;flex-direction:column}.cart{padding:10px 12px;font-size:12px}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="top">كل مستلزمات مطعمك وكافيهك في مكان واحد</div>
+<header class="header"><nav class="nav"><a class="brand" href="#">ME <b>STORE</b></a><div class="links"><a href="#">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#contact">تواصل معنا</a></div><button class="cart" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">🛒 اطلب الآن</button></nav></header>
+<main>
+<section class="hero"><div class="hero-box"><div class="hero-copy"><span class="eyebrow">حلول تجهيز المطاعم والكافيهات</span><h1>كل اللي يحتاجه مطعمك… في مكان واحد</h1><p>تشكيلة متنوعة من مستلزمات التيك أواي والتغليف وأدوات تقديم الطعام، بجودة تناسب شغلك وأسعار تنافسية.</p><a class="cta" href="#categories">اكتشف الأقسام</a></div></div></section>
+<section class="section" id="categories"><div class="section-head"><div><h2>تسوق حسب القسم</h2><p>اختار القسم اللي بتدور عليه</p></div></div><div class="categories">
+<a class="cat" href="#products"><div class="cat-icon">🥡</div><strong>علب الطعام والدليفري</strong><small>علب وأطباق للطلبات الخارجية</small></a>
+<a class="cat" href="#products"><div class="cat-icon">🥤</div><strong>الأكواب والأغطية</strong><small>للمشروبات الساخنة والباردة</small></a>
+<a class="cat" href="#products"><div class="cat-icon">🍴</div><strong>أدوات المائدة</strong><small>شوك وملاعق وسكاكين وأطباق</small></a>
+<a class="cat" href="#products"><div class="cat-icon">🛍️</div><strong>الأكياس والتغليف</strong><small>تغليف وحمل الطلبات</small></a>
+<a class="cat" href="#products"><div class="cat-icon">📦</div><strong>العلب الكرتون والورقيات</strong><small>حلول تغليف ورقية متنوعة</small></a>
+<a class="cat" href="#products"><div class="cat-icon">🧻</div><strong>الفويل والاسترتش</strong><small>للحفظ والتجهيز والتغليف</small></a>
+<a class="cat" href="#products"><div class="cat-icon">🍱</div><strong>مستلزمات التيك أواي</strong><small>كل احتياجات تجهيز الطلبات</small></a>
+<a class="cat" href="#contact"><div class="cat-icon">✨</div><strong>منتجات متنوعة</strong><small>اكتشف باقي مستلزمات المطاعم</small></a>
+</div></section>
+<section class="section" id="products"><div class="section-head"><div><h2>منتجات مختارة</h2><p>هنضيف المنتجات الفعلية والأسعار في الخطوة القادمة</p></div></div><div class="products">
+<article class="product"><div class="visual">🥡</div><h3>علب وجبات دليفري</h3><p>مقاسات واستخدامات متنوعة لتقديم الوجبات.</p><span class="tag">متاح قريبًا</span></article>
+<article class="product"><div class="visual">🥤</div><h3>أكواب مشروبات</h3><p>أكواب للمشروبات الباردة والساخنة.</p><span class="tag">متاح قريبًا</span></article>
+<article class="product"><div class="visual">🍴</div><h3>أدوات مائدة للاستخدام مرة واحدة</h3><p>مستلزمات عملية للمطاعم والكافيهات.</p><span class="tag">متاح قريبًا</span></article>
+</div></section>
+<section class="section" id="contact"><div class="banner"><div><h2>بتجهز طلبية لمطعمك؟</h2><p>قريبًا تقدر تتصفح المنتجات وتطلبها مباشرة من المتجر.</p></div><a class="cta" href="mailto:">تواصل معنا</a></div></section>
+</main>
+<footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer>
+</body></html>
