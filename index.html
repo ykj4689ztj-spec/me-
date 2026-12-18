@@ -76,7 +76,7 @@
 </head>
 <body>
 <div class="top">كل مستلزمات مطعمك وكافيهك في مكان واحد</div>
-<header class="header"><nav class="nav"><a class="brand" href="#">ME <b>STORE</b></a><div class="links"><a href="#">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#contact">تواصل معنا</a></div><a class="cart" href="cart.html" aria-label="افتح سلة المشتريات">🛒 افتح السلة <span class="cart-count">0</span></a></nav></header>
+<header class="header"><nav class="nav"><a class="brand" href="#" id="siteBrand" aria-label="ME STORE">ME <b>STORE</b></a><div class="links"><a href="#">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#contact">تواصل معنا</a></div><a class="cart" href="cart.html" aria-label="افتح سلة المشتريات">🛒 افتح السلة <span class="cart-count">0</span></a></nav></header>
 <main>
 <section class="hero"><div class="hero-box"><div class="hero-copy"><span class="eyebrow">حلول تجهيز المطاعم والكافيهات</span><h1>كل اللي يحتاجه مطعمك… في مكان واحد</h1><p>تشكيلة متنوعة من مستلزمات التيك أواي والتغليف وأدوات تقديم الطعام، بجودة تناسب شغلك وأسعار تنافسية.</p><a class="cta" href="#categories">اكتشف الأقسام</a></div><div class="hero-scene" aria-label="علبة تغليف بتتحرك ومحاطة بأيقونات المنتجات بتدور حواليها"><div class="glow"></div><div class="orbit-ring"><span class="orbit-icon o1"><span class="orbit-icon-in">🥤</span></span><span class="orbit-icon o2"><span class="orbit-icon-in">🍴</span></span><span class="orbit-icon o3"><span class="orbit-icon-in">🛍️</span></span><span class="orbit-icon o4"><span class="orbit-icon-in">🧻</span></span></div><span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span><div class="package"><div class="package-base"></div><div class="package-lid"></div><div class="package-flap"></div></div></div></div></section>
 <section class="section" id="categories"><div class="section-head"><div><h2>تسوق حسب القسم</h2><p>اختار القسم اللي بتدور عليه</p></div></div><div class="categories">
@@ -91,5 +91,8 @@
 <section class="section" id="contact"><div class="banner"><div><h2>بتجهز طلبية لمطعمك؟</h2><p>قريبًا تقدر تتصفح المنتجات وتطلبها مباشرة من المتجر.</p></div><span class="cta" aria-label="التواصل المباشر سيكون متاحًا قريبًا">التواصل قريبًا</span></div></section>
 </main>
 <footer class="footer"><strong>ME STORE</strong><br>مستلزمات المطاعم والكافيهات<br>© 2026 جميع الحقوق محفوظة</footer>
-<script>try{const items=JSON.parse(localStorage.getItem('meStoreCart')||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=items.reduce((n,item)=>n+(Number(item.quantity)||0),0))}catch(e){}</script>
+<script>
+try{const items=JSON.parse(localStorage.getItem('meStoreCart')||'[]');document.querySelectorAll('.cart-count').forEach(el=>el.textContent=items.reduce((n,item)=>n+(Number(item.quantity)||0),0))}catch(e){}
+(()=>{const brand=document.getElementById('siteBrand');let lastTap=0;if(!brand)return;brand.addEventListener('click',event=>{const now=Date.now();if(now-lastTap<650){event.preventDefault();lastTap=0;window.location.href='admin.html';return;}lastTap=now;});})();
+</script>
 </body></html>
