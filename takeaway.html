@@ -64,7 +64,7 @@ a{text-decoration:none;color:inherit}
 <script>
 const ME_SUPABASE_URL = "https://itimpvlfjgjuyfddrjtb.supabase.co";
 const ME_SUPABASE_KEY = "sb_publishable_RcAySvwPxzo3y008oZU54w_kN7Fc7E8";
-const meDb = window.supabase.createClient(ME_SUPABASE_URL, ME_SUPABASE_KEY);
+const meDb = window.supabase ? window.supabase.createClient(ME_SUPABASE_URL, ME_SUPABASE_KEY) : null;
 const grid = document.getElementById("productsGrid");
 const search = document.getElementById("productSearch");
 let products = [];
@@ -73,6 +73,7 @@ const CART_KEY="meStoreCart";
 function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY)||"[]")}catch(e){return []}}
 function saveCart(items){localStorage.setItem(CART_KEY,JSON.stringify(items));updateCartCount()}
 function updateCartCount(){const count=getCart().reduce((n,item)=>n+(Number(item.quantity)||0),0);document.querySelectorAll(".cart-count").forEach(el=>el.textContent=count)}
+function cartQty(id){const item=getCart().find(i=>String(i.id)===String(id));return Math.max(0,Number(item&&item.quantity)||0)}
 function setCartProductQty(id,qty){
  const product=products.find(p=>String(p.id)===String(id));if(!product)return;
  const cart=getCart();const index=cart.findIndex(item=>String(item.id)===String(id));
@@ -98,9 +99,10 @@ function renderProducts(){
   grid.innerHTML='<div class="empty"><div class="empty-icon">🍱</div><h3>'+(products.length?'مفيش نتائج للبحث':'لسه مفيش منتجات في القسم')+'</h3><p>'+(products.length?'جرّب كلمة بحث تانية.':'المنتجات اللي هتضيفها من صفحة الإدارة هتظهر هنا تلقائيًا.')+'</p></div>';
   return;
  }
- grid.innerHTML=shown.map(p=>'<article class="product" data-product-id="'+safeText(p.id)+'"><div class="product-image">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="'+safeText(p.name)+'">':'🍱')+'</div><div class="product-info"><h3>'+safeText(p.name)+'</h3><p>'+safeText(p.description||'')+'</p><div class="price">'+(p.price===null||p.price===""?'السعر عند الطلب':Number(p.price).toLocaleString("ar-EG")+' جنيه')+'</div><div class="qty-control" aria-label="تحديد الكمية"><button type="button" aria-label="زيادة الكمية" onclick="changeQty(this,1)">+</button><input type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="الكمية" onchange="setQty(this)"><button type="button" aria-label="تقليل الكمية" onclick="changeQty(this,-1)">−</button></div></div></article>').join('');
+ grid.innerHTML=shown.map(p=>'<article class="product" data-product-id="'+safeText(p.id)+'"><div class="product-image">'+(p.image_url?'<img src="'+safeText(p.image_url)+'" alt="'+safeText(p.name)+'">':'🍱')+'</div><div class="product-info"><h3>'+safeText(p.name)+'</h3><p>'+safeText(p.description||'')+'</p><div class="price">'+(p.price===null||p.price===""?'السعر عند الطلب':Number(p.price).toLocaleString("ar-EG")+' جنيه')+'</div><div class="qty-control" aria-label="تحديد الكمية"><button type="button" aria-label="زيادة الكمية" onclick="changeQty(this,1)">+</button><input type="number" min="0" step="1" value="'+cartQty(p.id)+'" inputmode="numeric" aria-label="الكمية" onchange="setQty(this)"><button type="button" aria-label="تقليل الكمية" onclick="changeQty(this,-1)">−</button></div></div></article>').join('');
 }
 async function loadProducts(){
+ if(!meDb){grid.innerHTML='<div class="empty"><h3>تعذر تحميل المنتجات</h3><p>تأكد من اتصال الإنترنت وحدّث الصفحة.</p></div>';return;}
  grid.innerHTML='<div class="empty"><div class="empty-icon">🍱</div><h3>جاري تحميل المنتجات...</h3><p>لحظات من فضلك.</p></div>';
  const {data,error}=await meDb.from("products").select("id,name,description,price,image_url,category").eq("category","takeaway").eq("is_active",true).order("created_at",{ascending:false});
  if(error){grid.innerHTML='<div class="empty"><h3>تعذر تحميل المنتجات</h3><p>حاول تحديث الصفحة بعد قليل.</p></div>';console.error(error);return;}

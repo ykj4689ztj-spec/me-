@@ -63,6 +63,7 @@ button.secondary{background:#eaf2ee;color:var(--ink)}button.danger{background:#f
 <script>
 const SUPABASE_URL = "https://itimpvlfjgjuyfddrjtb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RcAySvwPxzo3y008oZU54w_kN7Fc7E8";
+if(!window.supabase){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px;color:#b83232">تعذر تحميل مكتبة Supabase. تأكد من اتصال الإنترنت وحدّث الصفحة.</p>');throw new Error('Supabase library failed to load');}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let products = [];
@@ -96,8 +97,8 @@ function renderProducts(){
  $("count").textContent=rows.length+" منتج";
  $("productList").innerHTML=rows.length?rows.map(p=>`
  <div class="item">
- <img class="thumb" src="${escapeHtml(p.image_url||"")}" onerror="this.style.visibility='hidden'" alt="">
- <div><b>${escapeHtml(p.name)}</b><small>${escapeHtml(categories[p.category]||p.category)} · ${p.price===null?"السعر عند الطلب":Number(p.price).toLocaleString("ar-EG")+" جنيه"}</small><br><span class="pill ${p.is_active?"":"off"}">${p.is_active?"ظاهر في المتجر":"مخفي"}</span></div>
+ ${p.image_url?`<img class="thumb" src="${escapeHtml(p.image_url)}" onerror="this.style.visibility='hidden'" alt="">`:'<div class="thumb"></div>'}
+ <div><b>${escapeHtml(p.name)}</b><small>${escapeHtml(categories[p.category]||p.category)} · ${p.price===null||p.price===undefined?"السعر عند الطلب":Number(p.price).toLocaleString("ar-EG")+" جنيه"}</small><br><span class="pill ${p.is_active?"":"off"}">${p.is_active?"ظاهر في المتجر":"مخفي"}</span></div>
  <div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">تعديل</button><button class="secondary" onclick="toggleProduct('${p.id}')">${p.is_active?"إخفاء":"إظهار"}</button><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></div>
  </div>`).join(""):'<p class="hint">لا توجد منتجات مطابقة.</p>';
  message("listMsg","");
@@ -106,7 +107,7 @@ $("search").addEventListener("input",renderProducts);$("filter").addEventListene
 function resetForm(){ $("productForm").reset();$("productId").value="";$("active").checked=true;$("formTitle").textContent="إضافة منتج جديد";$("saveBtn").textContent="حفظ المنتج";$("cancelEdit").classList.add("hidden");message("formMsg","")}
 $("reset").addEventListener("click",resetForm);$("cancelEdit").addEventListener("click",resetForm);
 window.editProduct=id=>{
- const p=products.find(x=>x.id===id);if(!p)return;
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  $("productId").value=p.id;$("name").value=p.name;$("category").value=p.category;$("price").value=p.price??"";$("image").value=p.image_url||"";$("description").value=p.description||"";$("active").checked=p.is_active;
  $("formTitle").textContent="تعديل المنتج";$("saveBtn").textContent="حفظ التعديلات";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
 };
@@ -121,12 +122,12 @@ $("productForm").addEventListener("submit",async e=>{
  message("formMsg","تم الحفظ بنجاح.");resetForm();await loadProducts();
 });
 window.toggleProduct=async id=>{
- const p=products.find(x=>x.id===id);if(!p)return;
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  const {error}=await db.from("products").update({is_active:!p.is_active,updated_at:new Date().toISOString()}).eq("id",id);
  if(error){message("listMsg","تعذر تغيير حالة المنتج: "+error.message);return}await loadProducts();
 };
 window.deleteProduct=async id=>{
- const p=products.find(x=>x.id===id);if(!p||!confirm('هل تريد حذف المنتج "'+p.name+'"?'))return;
+ const p=products.find(x=>String(x.id)===String(id));if(!p||!confirm('هل تريد حذف المنتج "'+p.name+'"?'))return;
  const {error}=await db.from("products").delete().eq("id",id);
  if(error){message("listMsg","تعذر حذف المنتج: "+error.message);return}await loadProducts();
 };
